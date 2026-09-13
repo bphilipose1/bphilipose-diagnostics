@@ -31,12 +31,12 @@ export const projectData = [
   },
   {
     id: 4,
-    title: "Applied Machine Learning",
-    tag: "ML",
-    description: "Computer-vision and neural-network projects involving model training, evaluation, and GPU acceleration.",
+    title: "ML Evaluation & Serving",
+    tag: "ML Systems",
+    description: "Applied ML projects spanning model training, evaluation, GPU acceleration, and performance-aware inference workflows.",
     metrics: [{ value: "ML", label: "Focus" }],
-    stack: ["PyTorch", "TensorFlow", "CUDA"],
-    constraint: "Applied ML work must connect model quality, data handling, and evaluation discipline.",
-    implementation: "Built and evaluated applied ML projects using modern deep-learning frameworks and GPU-accelerated workflows."
+    stack: ["PyTorch", "TensorFlow", "CUDA", "TFLite"],
+    constraint: "Applied ML work must connect model quality, data handling, evaluation discipline, and the constraints of its target runtime.",
+    implementation: "Built and evaluated applied ML work using modern deep-learning frameworks and GPU-accelerated workflows, then adapted models for resource-constrained inference through quantization and runtime validation."
   }
 ];

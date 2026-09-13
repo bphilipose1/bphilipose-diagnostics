@@ -11,6 +11,10 @@ const skillGroups = [
     skills: ["Brax", "MJX", "MuJoCo Warp", "ROS 2", "C++", "Python", "CUDA", "SLURM", "Linux", "MPI"]
   },
   {
+    category: "Model Serving & Deployment",
+    skills: ["Inference Runtimes", "TFLite", "Quantization", "Edge ML", "Model Validation", "Performance Profiling"]
+  },
+  {
     category: "Software & Infrastructure",
     skills: ["Distributed Systems", "TCP/UDP", "Docker", "Kubernetes", "AWS", "Spark", "MySQL", "MongoDB", "Git", "CI/CD"]
   }
@@ -23,7 +27,7 @@ export default function SkillsMatrix() {
         Skills
       </motion.h3>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
         {skillGroups.map((group, i) => (
           <motion.div
             key={group.category}

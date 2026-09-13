@@ -20,7 +20,7 @@ export default function Home() {
     { label: "Focus", value: "ML Systems & Robotics" },
     { label: "Strengths", value: "Learning, Control, Performance" },
     { label: "Core tools", value: "Python, C++, PyTorch, CUDA" },
-    { label: "Experience", value: "Research to Deployment" },
+    { label: "Deployment", value: "Model Serving & Edge Inference" },
   ];
 
   const scrollToProjects = () => scrollToSection('projects');
@@ -46,13 +46,16 @@ export default function Home() {
           className="py-10 md:py-20 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 items-center"
         >
           <div>
-            <p className="text-blue-400 text-sm font-mono mb-4">Benjamin Philipose</p>
+            <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/25 bg-blue-400/5 px-3 py-1.5 text-xs font-mono text-blue-300 mb-5">
+              <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,0.8)]" />
+              ML SYSTEMS · ROBOTICS · DEPLOYMENT
+            </div>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-white leading-[1.08] tracking-tight">
               <span className="block">Algorithms Engineer</span>
               <span className="block text-blue-500">ML Systems & Robotics</span>
             </h1>
             <p className="text-slate-300 text-base md:text-lg mb-7 max-w-xl leading-relaxed">
-              Building machine-learning, robotics, and systems software for embodied AI and performance-sensitive applications.
+              Building machine-learning, robotics, and systems software—from rigorous model evaluation to performance-aware model serving on edge hardware.
             </p>
 
             <button
@@ -90,7 +93,7 @@ export default function Home() {
                 ))}
               </div>
               <p className="text-slate-300 text-base leading-relaxed max-w-3xl border-l-2 border-blue-500/40 pl-6">
-                I’m an algorithms engineer with experience across machine learning, robotics, simulation, computer vision, and systems programming. I enjoy building practical tools where learning, control, and performance engineering meet.
+                I’m an algorithms engineer with experience across machine learning, robotics, simulation, computer vision, and systems programming. I enjoy building practical tools where learning, control, performance engineering, and reliable model deployment meet.
               </p>
             </div>
           </div>
