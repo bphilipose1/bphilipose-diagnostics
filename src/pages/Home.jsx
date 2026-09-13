@@ -4,6 +4,7 @@ import ExperienceTimeline from '../components/Experience/ExperienceTimeline';
 import SkillsMatrix from '../components/SkillsMatrix';
 import EducationBIOS from '../components/EducationBIOS';
 import HeadRender from '../components/HeadRender';
+import LiveModelLab from '../components/LiveModelLab';
 import ProjectGrid from '../components/ProjectGrid';
 import Navbar from '../components/Navbar';
 import { scrollToSection } from '../utils/scroll';
@@ -105,6 +106,7 @@ export default function Home() {
 
         <section id="projects" className="py-20">
           <ProjectGrid />
+          <LiveModelLab />
         </section>
 
         <section id="skills" className="py-20">
