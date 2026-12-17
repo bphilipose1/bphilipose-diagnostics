@@ -1,27 +1,44 @@
 import { useEffect, useRef, useState } from 'react';
+import wasmModule from 'onnxruntime-web/ort-wasm-simd-threaded.mjs?url';
+import wasmBinary from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url';
+import gpuModule from 'onnxruntime-web/ort-wasm-simd-threaded.asyncify.mjs?url';
+import gpuBinary from 'onnxruntime-web/ort-wasm-simd-threaded.asyncify.wasm?url';
 
+/** @import {ImageClassificationOutput, ImageClassificationPipeline, ProgressCallback, ProgressInfo} from '@huggingface/transformers' */
+
+/** @type {Promise<ImageClassificationPipeline> | undefined} */
 let classifierPromise;
 
+/** @param {ProgressCallback} onProgress */
 async function getClassifier(onProgress) {
   if (!classifierPromise) {
-    classifierPromise = import(/* @vite-ignore */ 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/+esm').then(async ({ env, pipeline }) => {
+    classifierPromise = import('@huggingface/transformers').then(async ({ env, pipeline }) => {
       env.allowLocalModels = false;
       env.useBrowserCache = true;
+      const adapter = await navigator.gpu?.requestAdapter();
+      if (!env.backends.onnx.wasm) throw new Error('The WebAssembly runtime is unavailable.');
+      env.backends.onnx.wasm.wasmPaths = adapter
+        ? { mjs: gpuModule, wasm: gpuBinary }
+        : { mjs: wasmModule, wasm: wasmBinary };
 
       return pipeline(
         'image-classification',
         'onnx-community/mobilenetv4_conv_small.e2400_r224_in1k',
         {
-          device: navigator.gpu ? 'webgpu' : 'wasm',
+          device: adapter ? 'webgpu' : 'wasm',
           progress_callback: onProgress,
         },
       );
+    }).catch((error) => {
+      classifierPromise = undefined;
+      throw error;
     });
   }
 
   return classifierPromise;
 }
 
+/** @param {ProgressInfo} event */
 function formatProgress(event) {
   if (!event?.status) return 'Preparing model…';
   if (event.status === 'progress' && typeof event.progress === 'number') {
@@ -34,18 +51,20 @@ function formatProgress(event) {
 export default function LiveModelLab() {
   const [imageUrl, setImageUrl] = useState('');
   const [status, setStatus] = useState('Choose an image to begin.');
-  const [predictions, setPredictions] = useState([]);
-  const [elapsedMs, setElapsedMs] = useState(null);
+  const [predictions, setPredictions] = useState(/** @type {ImageClassificationOutput} */ ([]));
+  const [elapsedMs, setElapsedMs] = useState(/** @type {number | null} */ (null));
   const [isRunning, setIsRunning] = useState(false);
   const imageUrlRef = useRef('');
 
   useEffect(() => () => {
     if (imageUrlRef.current) URL.revokeObjectURL(imageUrlRef.current);
+    imageUrlRef.current = '';
   }, []);
 
+  /** @param {React.ChangeEvent<HTMLInputElement>} event */
   const onImageChange = (event) => {
     const file = event.target.files?.[0];
-    if (!file) return;
+    if (!file || isRunning) return;
 
     if (imageUrlRef.current) URL.revokeObjectURL(imageUrlRef.current);
     const nextImageUrl = URL.createObjectURL(file);
@@ -65,18 +84,23 @@ export default function LiveModelLab() {
     setStatus('Initializing local inference runtime…');
 
     try {
-      const classifier = await getClassifier((event) => setStatus(formatProgress(event)));
+      const classifier = await getClassifier((event) => {
+        if (imageUrlRef.current === imageUrl) setStatus(formatProgress(event));
+      });
+      if (imageUrlRef.current !== imageUrl) return;
       setStatus('Running inference locally…');
       const startedAt = performance.now();
       const output = await classifier(imageUrl, { top_k: 3 });
+      if (imageUrlRef.current !== imageUrl) return;
       setElapsedMs(Math.round(performance.now() - startedAt));
       setPredictions(output);
       setStatus('Inference complete. Your image never left this browser.');
     } catch (error) {
-      classifierPromise = undefined;
-      setStatus(`Unable to run the model: ${error instanceof Error ? error.message : 'Unknown error'}`);
+      if (imageUrlRef.current === imageUrl) {
+        setStatus(`Unable to run the model: ${error instanceof Error ? error.message : 'Unknown error'}`);
+      }
     } finally {
-      setIsRunning(false);
+      if (imageUrlRef.current === imageUrl) setIsRunning(false);
     }
   };
 
@@ -91,9 +115,9 @@ export default function LiveModelLab() {
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <label className="cursor-pointer rounded-lg border border-slate-600 bg-slate-800 px-4 py-2.5 text-sm font-medium text-slate-100 transition hover:border-cyan-300 hover:text-cyan-100">
+            <label className="cursor-pointer rounded-lg border border-slate-600 bg-slate-800 px-4 py-2.5 text-sm font-medium text-slate-100 transition hover:border-cyan-300 hover:text-cyan-100 focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-cyan-300 has-disabled:cursor-not-allowed has-disabled:opacity-50">
               Choose image
-              <input className="sr-only" type="file" accept="image/*" onChange={onImageChange} />
+              <input className="sr-only" type="file" accept="image/*" disabled={isRunning} onChange={onImageChange} />
             </label>
             <button
               type="button"

@@ -1,6 +1,7 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 
+/** @satisfies {import('framer-motion').Variants} */
 const electricityVariants = {
   flicker: {
     opacity: [0.9, 1, 0.8, 1, 0.9],
@@ -15,6 +16,7 @@ const electricityVariants = {
   }
 }
 
+/** @param {{level: number}} props */
 export default function SkillBar({ level }) {
   return (
     <div className="flex gap-1 h-1.5 w-full">

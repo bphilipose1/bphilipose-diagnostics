@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { InteractiveBullet } from './InteractiveBullet';
 
+/** @param {{exp: import('./ExperienceTimeline').Experience}} props */
 export const ExperienceCard = ({ exp }) => {
   const isPresent = exp.period.includes("Present");
 
@@ -62,9 +63,10 @@ export const ExperienceCard = ({ exp }) => {
                   </span>
                 )}
               </div>
+              {exp.location && <p className="mt-1 text-sm text-slate-400">{exp.location}</p>}
             </div>
             <span className={`text-[10px] font-mono mt-1 md:mt-0 ${
-              isPresent ? "text-blue-400/70" : "text-slate-500 opacity-50"
+              isPresent ? "text-blue-300" : "text-slate-300"
             }`}>
               // {exp.period}
             </span>
@@ -81,27 +83,27 @@ export const ExperienceCard = ({ exp }) => {
             </div>
           )}
 
-          <ul className={`space-y-3 mb-8 border-l ml-1 pl-4 transition-colors ${
+          {exp.bullets.length > 0 && <ul className={`space-y-3 mb-8 border-l ml-1 pl-4 transition-colors ${
             isPresent ? "border-blue-500/40" : "border-slate-800"
           }`}>
             {exp.bullets.map((bullet, i) => (
-              <InteractiveBullet key={i} text={bullet} color={isPresent ? "#60a5fa" : "#64748b"} />
+              <InteractiveBullet key={i} text={bullet} />
             ))}
-          </ul>
+          </ul>}
 
-          <div className={`flex flex-wrap gap-2 pt-6 border-t ${
+          {exp.tech.length > 0 && <div className={`flex flex-wrap gap-2 pt-6 border-t ${
             isPresent ? "border-blue-500/20" : "border-slate-900/50"
           }`}>
             {exp.tech.map((t, i) => (
               <span key={i} className={`text-[9px] font-mono px-2 py-0.5 rounded transition-all ${
                 isPresent 
                   ? "text-blue-300 border border-blue-500/30 bg-blue-400/10" 
-                  : "text-slate-600 border border-slate-800/50"
+                  : "text-slate-400 border border-slate-800/50"
               }`}>
                 {t}
               </span>
             ))}
-          </div>
+          </div>}
         </div>
       </div>
     </motion.div>

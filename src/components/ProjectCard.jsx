@@ -1,6 +1,7 @@
 import React from "react";
 import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
 
+/** @param {Pick<import('../data/projects').Project, 'id' | 'title' | 'tag' | 'description'> & {onClick: () => void}} props */
 export default function ProjectCard({ id, title, tag, description, onClick }) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -12,6 +13,7 @@ export default function ProjectCard({ id, title, tag, description, onClick }) {
   const springX = useSpring(rotateX, springConfig);
   const springY = useSpring(rotateY, springConfig);
 
+  /** @param {React.MouseEvent<HTMLButtonElement>} event */
   const handleMouseMove = (event) => {
     const rect = event.currentTarget.getBoundingClientRect();
     x.set(event.clientX - rect.left - rect.width / 2);

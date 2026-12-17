@@ -14,7 +14,6 @@ export default function SystemStatusBar() {
     <div className="fixed bottom-0 left-0 w-full z-50 px-6 pb-4 pointer-events-none">
       <div className="max-w-6xl mx-auto flex justify-between items-end font-mono text-[10px] text-blue-500/60 px-2">
         <div className="flex gap-4">
-          <span>LOC: [47.3229 N, 122.3126 W]</span>
           <span className="hidden md:inline">ENCODING: UTF-8</span>
         </div>
         <div>

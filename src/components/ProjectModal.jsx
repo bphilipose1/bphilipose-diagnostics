@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import DecryptedText from './DecryptedText'; 
 
 // Helper component for counting up numbers in metrics
+/** @param {{value: string | number}} props */
 const CountUp = ({ value }) => {
   return (
     <motion.span
@@ -17,11 +18,12 @@ const CountUp = ({ value }) => {
   );
 };
 
+/** @param {{project: import('../data/projects').Project | null, isOpen: boolean, onClose: () => void}} props */
 export default function ProjectModal({ project, isOpen, onClose }) {
-  const closeButtonRef = useRef(null);
-  const previouslyFocusedElement = useRef(null);
+  const closeButtonRef = useRef(/** @type {HTMLButtonElement | null} */ (null));
   
   useEffect(() => {
+    /** @param {KeyboardEvent} event */
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         onClose();
@@ -32,7 +34,9 @@ export default function ProjectModal({ project, isOpen, onClose }) {
       const focusableElements = document.querySelectorAll(
         '[role="dialog"] button, [role="dialog"] a[href], [role="dialog"] input, [role="dialog"] select, [role="dialog"] textarea, [role="dialog"] [tabindex]:not([tabindex="-1"])'
       );
-      const focusable = Array.from(focusableElements).filter((element) => !element.hasAttribute('disabled'));
+      const focusable = Array.from(focusableElements)
+        .filter((element) => element instanceof HTMLElement)
+        .filter((element) => !element.hasAttribute('disabled'));
       if (!focusable.length) return;
 
       const first = focusable[0];
@@ -47,16 +51,17 @@ export default function ProjectModal({ project, isOpen, onClose }) {
     };
 
     if (isOpen) {
-      previouslyFocusedElement.current = document.activeElement;
+      const previouslyFocusedElement = document.activeElement;
       const previousOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       window.addEventListener('keydown', handleKeyDown);
-      requestAnimationFrame(() => closeButtonRef.current?.focus());
+      const focusFrame = requestAnimationFrame(() => closeButtonRef.current?.focus());
 
       return () => {
         document.body.style.overflow = previousOverflow;
         window.removeEventListener('keydown', handleKeyDown);
-        previouslyFocusedElement.current?.focus?.();
+        cancelAnimationFrame(focusFrame);
+        if (previouslyFocusedElement instanceof HTMLElement) previouslyFocusedElement.focus();
       };
     }
 
@@ -128,7 +133,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                         <div className="text-blue-400 text-2xl font-bold font-mono">
                           <CountUp value={m.value} />
                         </div>
-                        <div className="text-slate-600 text-[9px] uppercase tracking-tighter mt-1">{m.label}</div>
+                        <div className="text-slate-300 text-xs uppercase mt-1">{m.label}</div>
                       </div>
                     ))}
                   </div>
@@ -175,9 +180,9 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                 </section>
                 
                 {/* Visual "Footer" inside modal */}
-                <div className="pt-8 border-t border-slate-900 flex justify-between items-center opacity-30 group-hover:opacity-100 transition-opacity">
-                   <span className="text-[9px] font-mono text-slate-500 uppercase">Selected project</span>
-                   <span className="text-[9px] font-mono text-slate-500">Public overview</span>
+                <div className="pt-8 border-t border-slate-900 flex justify-between items-center text-xs font-mono text-slate-300">
+                   <span className="uppercase">Selected project</span>
+                   <span>Public overview</span>
                 </div>
               </div>
             </div>

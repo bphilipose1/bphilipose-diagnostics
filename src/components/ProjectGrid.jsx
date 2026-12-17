@@ -4,7 +4,7 @@ import ProjectModal from './ProjectModal';
 import { projectData } from '../data/projects';
 
 export default function ProjectGrid() {
-  const [activeProject, setActiveProject] = useState(null);
+  const [activeProject, setActiveProject] = useState(/** @type {import('../data/projects').Project | null} */ (null));
 
   return (
     <section className="py-12 border-t border-slate-900">

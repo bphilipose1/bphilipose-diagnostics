@@ -2,7 +2,28 @@ import React, { useRef } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { ExperienceCard } from "./ExperienceCard";
 
+/**
+ * @typedef {object} Experience
+ * @property {string} company
+ * @property {string} role
+ * @property {string} period
+ * @property {string} [location]
+ * @property {string} [highlight]
+ * @property {string[]} bullets
+ * @property {string[]} tech
+ * @property {{url: string}[]} [externalLinks]
+ */
+
+/** @type {Experience[]} */
 const experiences = [
+  {
+    company: "Anduril Industries",
+    role: "Mission Software Engineer",
+    period: "Starts January 11, 2027",
+    location: "Costa Mesa, CA",
+    bullets: [],
+    tech: []
+  },
   {
     company: "Meta Reality Labs",
     role: "Algorithms Engineer",

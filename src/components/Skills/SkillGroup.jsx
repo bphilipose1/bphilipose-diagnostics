@@ -2,7 +2,9 @@ import React from 'react'
 import SkillBar from './SkillBar'
 import { motion } from 'framer-motion'
 
+/** @param {{group: import('../../data/skillGroups').SkillGroup, index: number}} props */
 const SkillGroup = ({ group, index }) => {
+  /** @param {number} val */
   const getStatusLabel = (val) => {
     if (val >= 95) return 'MAX_EFFICIENCY'
     if (val >= 90) return 'OPTIMIZED'

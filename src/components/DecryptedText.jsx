@@ -1,15 +1,17 @@
 import React, { useState, useEffect } from "react";
 
+/** @param {{text: string, speed?: number, delay?: number}} props */
 const DecryptedText = ({ text, speed = 40, delay = 0 }) => {
   const [displayText, setDisplayText] = useState("");
   const chars = "!<>-_\\/[]{}-=+*^?#________";
 
   useEffect(() => {
     let iteration = 0;
+    /** @type {number | undefined} */
     let interval;
 
     const startTimeout = setTimeout(() => {
-      interval = setInterval(() => {
+      interval = window.setInterval(() => {
         setDisplayText(
           text
             .split("")

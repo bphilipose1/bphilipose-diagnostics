@@ -2,7 +2,9 @@ import React from "react";
 import { motion } from "framer-motion";
 import { InteractiveBullet } from "./InteractiveBullet";
 
+/** @param {{exp: import('./ExperienceTimeline').Experience}} props */
 export const AchievementCard = ({ exp }) => {
+  /** @satisfies {import('framer-motion').Variants} */
   const containerVariants = {
     hidden: { opacity: 0, scale: 0.98, x: 0 },
     visible: {
@@ -14,6 +16,7 @@ export const AchievementCard = ({ exp }) => {
     hoverState: { x: 0 },
   };
 
+  /** @satisfies {import('framer-motion').Variants} */
   const bodyVariants = {
     hidden: { height: 0, opacity: 0, marginTop: 0 },
     visible: { height: 0, opacity: 0, marginTop: 0 },
@@ -84,7 +87,7 @@ export const AchievementCard = ({ exp }) => {
           <div className="pt-4">
             <ul className="space-y-2 mb-6">
               {exp.bullets.map((bullet, i) => (
-                <InteractiveBullet key={i} text={bullet} color="#f59e0b" />
+                <InteractiveBullet key={i} text={bullet} />
               ))}
             </ul>
             <div className="flex flex-wrap items-center justify-between gap-4">

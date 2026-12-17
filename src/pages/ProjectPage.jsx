@@ -9,7 +9,7 @@ const letter = { hidden: { opacity: 0, display: "none" }, visible: { opacity: 1,
 export default function ProjectPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const project = projectData.find(p => p.id === parseInt(id));
+  const project = projectData.find(p => String(p.id) === id);
 
   if (!project) {
     return (
@@ -37,6 +37,7 @@ export default function ProjectPage() {
     >
       <header className="mb-12">
         <motion.h2
+          aria-label={project.title}
           variants={sentence}
           initial="hidden"
           animate="visible"

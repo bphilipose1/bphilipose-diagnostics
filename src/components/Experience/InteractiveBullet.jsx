@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
+/** @param {{text: string}} props */
 export const InteractiveBullet = ({ text }) => {
   const [isHovered, setIsHovered] = useState(false);
   const [hex, setHex] = useState(">");

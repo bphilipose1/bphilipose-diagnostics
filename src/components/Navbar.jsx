@@ -9,7 +9,7 @@ export default function Navbar() {
   const [isVisible, setIsVisible] = useState(false);
   const [activeSection, setActiveSection] = useState('');
   const isScrollingRef = useRef(false);
-  const scrollTimeoutRef = useRef(null);
+  const scrollTimeoutRef = useRef(/** @type {number | null} */ (null));
 
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
 
@@ -28,7 +28,7 @@ export default function Navbar() {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
-          scrollTimeoutRef.current = setTimeout(() => setActiveSection(entry.target.id), 50);
+          scrollTimeoutRef.current = window.setTimeout(() => setActiveSection(entry.target.id), 50);
         }
       });
     }, { root: null, rootMargin: '-20% 0px -75% 0px', threshold: 0 });
@@ -43,6 +43,7 @@ export default function Navbar() {
     };
   }, []);
 
+  /** @param {string} id */
   const scrollToSection = (id) => {
     if (!document.getElementById(id)) return;
     if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
@@ -59,7 +60,7 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-[100] flex justify-center p-6 pointer-events-none">
+    <nav inert={!isVisible} className="fixed top-0 left-0 right-0 z-[100] flex justify-center p-6 pointer-events-none">
       <motion.div
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: isVisible ? 0 : -100, opacity: isVisible ? 1 : 0 }}

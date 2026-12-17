@@ -10,6 +10,7 @@ export default function HeadRender() {
   const rotateX = useTransform(smoothY, [-300, 300], [5, -5]);
   const rotateY = useTransform(smoothX, [-300, 300], [-5, 5]);
 
+  /** @param {React.MouseEvent<HTMLDivElement>} event */
   const handleMouseMove = (event) => {
     const rect = event.currentTarget.getBoundingClientRect();
     mouseX.set(event.clientX - (rect.left + rect.width / 2));

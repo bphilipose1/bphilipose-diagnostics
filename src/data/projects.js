@@ -1,3 +1,4 @@
+/** @typedef {(typeof projectData)[number]} Project */
 export const projectData = [
   {
     id: 1,

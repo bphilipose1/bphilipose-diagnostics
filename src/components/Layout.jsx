@@ -2,6 +2,7 @@ import { useLayoutEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 
+/** @param {{children: import('react').ReactNode}} props */
 export default function Layout({ children }) {
   const location = useLocation();
   const isHome = location.pathname === '/';

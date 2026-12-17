@@ -14,9 +14,13 @@ function RestoreGitHubPagesRedirect() {
 
     window.sessionStorage.removeItem("redirect");
     const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
-    if (redirect === basePath || redirect.startsWith(basePath + "/")) {
-      navigate(redirect.slice(basePath.length) || "/", { replace: true });
-    }
+    if (!redirect.startsWith("/") || !URL.canParse(redirect, window.location.origin)) return;
+    const target = new URL(redirect, window.location.origin);
+    if (target.origin !== window.location.origin) return;
+    if (target.pathname !== basePath && !target.pathname.startsWith(basePath + "/")) return;
+    const pathname = target.pathname.slice(basePath.length) || "/";
+    if (pathname.startsWith("//")) return;
+    navigate({ pathname, search: target.search, hash: target.hash }, { replace: true });
   }, [navigate]);
 
   return null;
